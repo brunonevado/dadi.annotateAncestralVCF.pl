@@ -39,7 +39,8 @@ while(<>){
 			given($fields[9]){
 				when('0/0'){ $ancestralAllele = $fields[3];}
 				when('0/1'){ next;}
-				when('1/1'){$ancestralAllele = $fields[3];}
+				when('./.'){ next;}
+				when('1/1'){$ancestralAllele = $fields[4];}
 				default{die "ERROR: unknown genotype on line $_";}
 			}
 
